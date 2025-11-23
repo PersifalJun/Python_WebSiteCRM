@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    container_name: leadsite_app
+    environment:
+      - JAVA_API_BASE=http://host.docker.internal:8080
+      - LEAD_API_KEY=Crm_Java_Python_WebSite_Key1601
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: leadsite_nginx
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/site.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./static:/usr/share/nginx/html/static:ro
+    restart: unless-stopped

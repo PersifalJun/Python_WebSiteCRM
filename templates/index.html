@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Заявка</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Отправка заявки</h1>
+    <p class="hint">Введите одной строкой: <code>fio, phone, district, source, quantity, amount</code></p>
+    <form id="leadForm" class="card" onsubmit="return false;">
+      <label for="oneLine">Данные</label>
+      <input id="oneLine" name="oneLine" type="text" autocomplete="off" placeholder="Иванов Иван, +7 999 000-11-22, ЮЗАО, VK, 3, 15000" />
+      <button id="sendBtn">Отправить</button>
+    </form>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

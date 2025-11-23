@@ -1,0 +1,9 @@
+bind = "0.0.0.0:8000"
+workers = 4
+threads = 4
+worker_class = "gthread"
+forwarded_allow_ips = "*"
+proxy_protocol = False
+accesslog = "-"
+errorlog = "-"
+loglevel = "info"
